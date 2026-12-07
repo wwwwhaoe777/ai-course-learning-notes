@@ -427,23 +427,47 @@
     element.classList.toggle("saved", saved);
   }
 
-  function openNote(note = null, template = "blank") {
+  function readDraft() {
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+      return draft && typeof draft === "object" ? draft : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function openNote(note = null, template = "blank", restoreDraft = true) {
+    const draft = !note && restoreDraft ? readDraft() : null;
     document.querySelector("#note-id").value = note?.id || "";
-    document.querySelector("#note-title-input").value = note?.title || "";
-    document.querySelector("#note-course-input").value = note?.course || "";
-    document.querySelector("#note-chapter-input").value = note?.chapter || "";
-    document.querySelector("#note-status-input").value = note?.status || "learning";
-    document.querySelector("#note-tags-input").value = note?.tags?.join(", ") || "";
-    noteContent.value = note?.content ?? TEMPLATE_CONTENT[template] ?? "";
-    document.querySelector("#editor-title-heading").textContent = note ? "编辑笔记" : "新建笔记";
-    document.querySelector("#editor-mode-label").textContent = note ? "EDIT NOTE" : "NEW NOTE";
+    if (draft) document.querySelector("#note-id").value = draft.id || "";
+    document.querySelector("#note-title-input").value = note?.title || draft?.title || "";
+    document.querySelector("#note-course-input").value = note?.course || draft?.course || "";
+    document.querySelector("#note-chapter-input").value = note?.chapter || draft?.chapter || "";
+    document.querySelector("#note-status-input").value =
+      note?.status || draft?.status || "learning";
+    document.querySelector("#note-tags-input").value =
+      note?.tags?.join(", ") || draft?.tags?.join(", ") || "";
+    noteContent.value = note?.content ?? draft?.content ?? TEMPLATE_CONTENT[template] ?? "";
+    document.querySelector("#editor-title-heading").textContent = note
+      ? "编辑笔记"
+      : draft
+        ? "恢复未保存的草稿"
+        : "新建笔记";
+    document.querySelector("#editor-mode-label").textContent = note
+      ? "EDIT NOTE"
+      : draft
+        ? "RECOVERED DRAFT"
+        : "NEW NOTE";
     document.querySelector("#editor-delete-button").hidden = !note;
     document.querySelector("#editor-updated-at").textContent = note
       ? `最后更新 ${formatDate(note.updatedAt, true)}`
       : "";
     setEditorTab("write");
     editorDirty = false;
-    setDraftStatus(note ? "已保存" : "尚未保存", Boolean(note));
+    setDraftStatus(
+      note ? "已保存" : draft ? `已恢复 ${formatDate(draft.savedAt, true)} 的草稿` : "尚未保存",
+      Boolean(note || draft),
+    );
     noteDialog.classList.add("open");
     noteDialog.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -451,14 +475,19 @@
   }
 
   function closeNote() {
+    const data = currentEditorData();
+    const hasSomething =
+      data.title || data.course || data.chapter || data.tags.length || data.content.trim();
+    if (!hasSomething) {
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {}
+    }
     noteDialog.classList.remove("open");
     noteDialog.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     editorDirty = false;
     clearTimeout(draftTimer);
-    try {
-      localStorage.removeItem(DRAFT_KEY);
-    } catch {}
   }
 
   function currentEditorData() {
@@ -524,6 +553,9 @@
       });
     }
     saveState();
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {}
     renderAll();
     closeNote();
     showToast(existingIndex >= 0 ? "笔记已更新" : "笔记已创建");
@@ -756,7 +788,7 @@
 
     const templateButton = event.target.closest("[data-template]");
     if (templateButton) {
-      openNote(null, templateButton.dataset.template);
+      openNote(null, templateButton.dataset.template, false);
       return;
     }
 
@@ -873,4 +905,7 @@
   applyTheme(state.settings.theme || "light");
   switchView(activeView, { keepScroll: true });
   renderAll();
+  if (readDraft()) {
+    window.setTimeout(() => showToast("发现未保存的草稿，新建笔记时可继续编辑"), 500);
+  }
 })();
