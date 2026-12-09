@@ -137,18 +137,18 @@
           <section class="view active" id="view-overview" data-view-panel="overview">
             <div class="welcome-card">
               <div class="welcome-copy">
-                <p class="eyebrow"><span></span> YOUR LEARNING STUDIO</p>
-                <h1>把课程，整理成<br /><em>自己的知识体系。</em></h1>
+                <p class="eyebrow"><span></span> GAO CHUNHUI · AI PRACTICE NOTES</p>
+                <h1>从工具探索，走向<br /><em>人与 AI 的协作。</em></h1>
                 <p class="welcome-lead">
-                  这里暂时是一张空白画布。等你带来课程内容后，我们会一起把概念、推导、例题和复习线索整理成可检索的个人笔记。
+                  记录高春辉老师 11 月 16 日至 12 月 7 日的三节课程：从认识前沿 AI 工具，到通过 API 配置个人助手，再到使用 GitHub 将成果变成可分享的公开项目。
                 </p>
                 <div class="welcome-actions">
-                  <button class="primary-button" type="button" data-action="new-note">
-                    创建第一篇笔记
+                  <button class="primary-button" type="button" data-view="notes">
+                    查看课程笔记
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
                   </button>
-                  <button class="secondary-button" type="button" data-view="templates">
-                    查看笔记模板
+                  <button class="secondary-button" type="button" data-action="new-note">
+                    继续补充思考
                   </button>
                 </div>
               </div>
@@ -163,9 +163,9 @@
                   </div>
                   <div class="paper-note">YOUR NEXT IDEA</div>
                 </div>
-                <span class="graphic-tag tag-one">整理</span>
-                <span class="graphic-tag tag-two">理解</span>
-                <span class="graphic-tag tag-three">复习</span>
+                <span class="graphic-tag tag-one">工具</span>
+                <span class="graphic-tag tag-two">API</span>
+                <span class="graphic-tag tag-three">GitHub</span>
               </div>
             </div>
 
@@ -236,9 +236,9 @@
 
             <section class="starter-panel">
               <div>
-                <p class="eyebrow">START HERE</p>
-                <h2>准备好第一篇笔记</h2>
-                <p>课程内容可以稍后提供。现在先选择一种记录方式，或从完全空白的页面开始。</p>
+                <p class="eyebrow">KEEP EXPLORING</p>
+                <h2>继续整理，而不是重新开始</h2>
+                <p>前三节课已经形成一条完整线索。后续课程可以继续复用课堂笔记、复习清单或空白模板。</p>
               </div>
               <div class="starter-actions">
                 <button type="button" data-template="blank"><span>＋</span><strong>空白笔记</strong><small>自由组织内容</small></button>
@@ -477,7 +477,7 @@
         <button type="button" data-action="export"><span>↓</span><strong>导出完整备份</strong><small>下载 JSON 文件</small></button>
         <button type="button" data-action="import"><span>↑</span><strong>导入已有备份</strong><small>从 JSON 文件恢复</small></button>
       </div>
-      <button class="settings-danger" type="button" data-action="clear-all">清除当前浏览器中的全部数据</button>
+      <button class="settings-danger" type="button" data-action="clear-all">恢复为课程默认内容</button>
     </dialog>
 
     <input id="backup-input" type="file" accept="application/json,.json" hidden />

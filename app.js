@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "ai-course-learning-notes-v1";
+  const STORAGE_KEY = "ai-course-learning-notes-v2";
   const DRAFT_KEY = "ai-course-learning-notes-draft-v1";
   const TEMPLATE_CONTENT = {
     blank: "",
@@ -47,8 +47,216 @@
 `,
   };
 
+  const DEFAULT_NOTES = [
+    {
+      id: "lesson-2026-11-16",
+      title: "第一课｜AI 工具与工程师能力",
+      course: "人工智能课程",
+      chapter: "11.16 · 第一课",
+      status: "learning",
+      tags: ["高春辉老师", "AI 工具", "工程师能力", "课堂思考"],
+      favorite: true,
+      createdAt: "2026-11-16T08:00:00+08:00",
+      updatedAt: "2026-12-09T10:00:00+08:00",
+      content: `## 课堂信息
+
+- 授课教师：高春辉老师
+- 上课日期：11 月 16 日
+- 上课地点：二教 317
+- 本课关键词：前沿 AI 软件、知识劳动、工程师能力
+
+## 本节内容
+
+高老师向我们科普并介绍了目前几款好用、前沿的人工智能软件。课程不只是在展示工具，更是在帮助我们建立对 AI 当前能力的直观认识：AI 已经可以参与写作、分析、编程、设计等多种知识工作。
+
+课堂讨论的核心问题是：
+
+> 当 AI 承担越来越多的知识劳动，工程师真正要掌握的是什么？
+
+## 核心思考
+
+我的理解是，AI 越强，工程师的价值越不会只落在“完成任务的速度”上，而会更多体现在判断和整合上：
+
+- **定义问题**：知道真正需要解决的问题是什么，而不是只接受一个模糊指令。
+- **拆解任务**：把复杂目标拆成可验证、可迭代的小步骤。
+- **判断结果**：能够识别错误、幻觉、遗漏和不可行的方案。
+- **系统整合**：把模型、数据、接口、工具和业务流程连接起来。
+- **承担责任**：对最终交付的质量、安全性和使用后果负责。
+
+可以概括为一句话：AI 可以生成答案，但工程师必须知道什么答案值得相信，以及如何把答案变成可靠成果。
+
+## 课后作业
+
+- [ ] 下载 ChatGPT 软件
+- [ ] 完成一次自由对话
+- [ ] 带一个问题参加下一次课程
+
+## 延伸思考
+
+“会用 AI”并不等于“会命令 AI”。工具的使用门槛在下降，但提出好问题、创建验证标准、解释结果边界的能力反而更重要。工程师需要逐渐从“亲自完成每一步”转向“设计流程并审查结果”。
+`,
+    },
+    {
+      id: "lesson-2026-11-30",
+      title: "第二课｜API、个人 AI 助手与辅助创造",
+      course: "人工智能课程",
+      chapter: "11.30 · 第二课",
+      status: "learning",
+      tags: ["DeepSeek", "API", "ChatGPT", "Codex", "AI 辅助开发"],
+      favorite: false,
+      createdAt: "2026-11-30T08:00:00+08:00",
+      updatedAt: "2026-12-09T10:10:00+08:00",
+      content: `## 课堂信息
+
+- 上课日期：11 月 30 日
+- 上课地点：博学楼一楼机房教室
+- 学习设备：自带电脑
+- 本课关键词：DeepSeek API、ChatGPT、Codex、辅助开发
+
+## 设备选择
+
+虽然机房内有公用计算机，但为了保证学习质量、方便保存个人配置并延续后续使用，我选择了自带电脑完成课程实践。
+
+## 本节内容
+
+高老师带我们认识如何通过 DeepSeek 环境中的 Codex 使用 ChatGPT，并结合 DeepSeek API 完成 AI 助手的配置。
+
+在配置完成后，我尝试与这个 GPT / AI 助手进行了一些简单交流，例如让它辅助我构建“沼液还田文献库”。高老师还演示了使用 AI 设计一款游戏，让我对 AI 的理解和使用更进一步。
+
+## 技术理解
+
+这节课让我开始看到完整工具链，而不只是聊天窗口：
+
+1. **模型**提供理解和生成能力。
+2. **API**让其他程序能够调用模型能力。
+3. **Codex 等编程智能体**可以把自然语言需求转化为代码、配置和可运行工具。
+4. **个人电脑与本地环境**保存配置，让一次设置可以持续复用。
+
+API 的意义在于把 AI 从“单独使用的软件”变成“可以嵌入工作流程的能力”。
+
+## 案例与延伸
+
+### 沼液还田文献库
+
+这个案例的关键不只是“让 AI 找资料”，而是用 AI 辅助完成文献库的结构设计与内容组织。实际使用时还需要进一步验证：
+
+- 文献来源是否真实、权威、可追溯；
+- 分类标准是否适合沼液还田这一农业场景；
+- AI 提取的结论是否忠实于原文；
+- 引用信息是否完整，能否支持后续研究。
+
+### AI 设计游戏
+
+AI 可以帮助提出玩法、生成规则、编写代码和设计原型，但它生成的内容仍需人来判断是否有趣、可玩、公平并符合预期。AI 更像高速度的协作伙伴，而不是最终责任人。
+
+## 课后作业
+
+- [ ] 与设置好的 AI 对话自己的研究方向相关内容
+
+## 我的感受
+
+此前我更多把 AI 当作问答工具。这节课后，我开始把它看作可以接入个人设备、围绕个人任务长期配置的“工作伙伴”。要获得更好的结果，关键不是只换一个更强的模型，而是清楚自己的任务、资料和工作流程。
+`,
+    },
+    {
+      id: "lesson-2026-12-07",
+      title: "第三课｜GitHub、分享与公开交付",
+      course: "人工智能课程",
+      chapter: "12.07 · 第三课",
+      status: "mastered",
+      tags: ["高春辉老师", "GitHub", "GitHub Skills", "Pages", "课程笔记"],
+      favorite: true,
+      createdAt: "2026-12-07T08:00:00+08:00",
+      updatedAt: "2026-12-09T10:20:00+08:00",
+      content: `## 课堂信息
+
+- 上课日期：12 月 7 日
+- 上课地点：博学楼一楼机房教室
+- 课堂情况：与第二节课相同，继续使用自带电脑
+- 本课关键词：GitHub、分享、Skills、项目部署
+
+## 本节内容
+
+高老师结合已经设置好的 AI，向我们介绍 GitHub。
+
+课程指出：使用 AI 设计的内容往往只能由个人使用；如果结合 GitHub，就可以把代码、文档和项目分享给其他人，让他人浏览、学习和协作。
+
+老师还介绍了一些实用的 GitHub Skills，并让我们亲自体验和分享。
+
+## 我的实践
+
+- 成功注册 GitHub 账号；
+- 使用已配置的 AI 协助在 GitHub 上部署了一个空白笔记库；
+- 开始把本课程的学习过程整理成公开、可访问的课程笔记。
+
+## 核心理解
+
+AI 提高了个人构建内容的效率，GitHub 则补上了“发布、分享与继续协作”的环节。
+
+一个项目从个人草稿走向可交付成果，至少需要经历：
+
+1. 明确目标和内容；
+2. 使用 AI 或工具快速生成原型；
+3. 整理代码、文件和说明；
+4. 通过 GitHub 保存、公开和版本管理；
+5. 通过 GitHub Pages 等能力让成果能够被访问；
+6. 持续修正内容并接收反馈。
+
+## 延伸思考
+
+可分享不仅意味着“别人能看到”，也意味着项目需要更完整：别人能否理解、能否复现、内容是否准确、结构是否清楚、使用时是否安全，都会成为交付质量的一部分。
+
+对工程师来说，GitHub 不只是代码仓库，也是一种把个人能力转化为公共成果的接口。
+
+## 课后作业
+
+- [x] 在 GitHub 上整理本课程笔记
+`,
+    },
+    {
+      id: "course-reflection-2026-12",
+      title: "阶段复盘｜从会用到能交付",
+      course: "人工智能课程",
+      chapter: "课程阶段总结",
+      status: "learning",
+      tags: ["课程复盘", "AI 协作", "方法论"],
+      favorite: false,
+      createdAt: "2026-12-09T09:00:00+08:00",
+      updatedAt: "2026-12-09T10:30:00+08:00",
+      content: `## 三节课的串联
+
+- **第一课：认识能力。** 从前沿 AI 软件出发，讨论知识劳动被重新分配后工程师的核心价值。
+- **第二课：接入能力。** 通过 DeepSeek API、Codex 和 ChatGPT 配置个人 AI 助手，并尝试让 AI 进入真实任务。
+- **第三课：公开成果。** 使用 GitHub 保存、分享和部署 AI 辅助完成的项目。
+
+三节课构成了一个逐渐完整的过程：认识 AI、配置 AI、与 AI 协作、再把成果交付给他人。
+
+## 我的 AI 协作工作流
+
+1. 先用自己的语言写清目标和交付标准。
+2. 把任务拆成 AI 可以执行、自己可以验证的步骤。
+3. 向 AI 提供必要背景、资料和约束。
+4. 保留关键来源和中间结果，不只接受最终答案。
+5. 对事实、代码、文献和结论进行人工检查。
+6. 把成果整理为项目，通过 GitHub 分享并持续迭代。
+
+## 现阶段结论
+
+AI 降低了从想法到初稿、从初稿到原型的成本，但没有取消人的责任。工程师真正需要加强的，是问题定义、验证、整合、表达和对结果负责的能力。
+
+## 后续需要继续学习的问题
+
+- 如何为 AI 辅助研究建立可靠的文献核验流程？
+- 如何判断 AI 生成代码的正确性、安全性和可维护性？
+- 如何把个人 AI 助手扩展为可重复使用的工具链？
+- 当项目公开后，如何保护隐私数据并管理版权和引用？
+- 如何评价 AI 带来的效率提升，而不是只凭主观感觉？
+`,
+    },
+  ];
+
   const defaultState = {
-    notes: [],
+    notes: DEFAULT_NOTES,
     trash: [],
     settings: {
       theme: "light",
@@ -671,19 +879,22 @@
           createdAt: note.createdAt || new Date().toISOString(),
           updatedAt: note.updatedAt || new Date().toISOString(),
         }));
-        const existingIds = new Set(state.notes.map((note) => note.id));
-        const appended = imported.filter((note) => !existingIds.has(note.id));
-        state.notes = [...appended, ...state.notes];
+        const importedIds = new Set(imported.map((note) => note.id));
+        state.notes = [
+          ...imported,
+          ...state.notes.filter((note) => !importedIds.has(note.id)),
+        ];
         if (Array.isArray(data.trash)) {
-          const existingTrashIds = new Set(state.trash.map((note) => note.id));
+          const importedTrash = data.trash.filter((note) => note.id);
+          const importedTrashIds = new Set(importedTrash.map((note) => note.id));
           state.trash = [
-            ...data.trash.filter((note) => note.id && !existingTrashIds.has(note.id)),
-            ...state.trash,
+            ...importedTrash,
+            ...state.trash.filter((note) => !importedTrashIds.has(note.id)),
           ];
         }
         saveState();
         renderAll();
-        showToast(`已导入 ${appended.length} 篇笔记`);
+        showToast(`已导入并合并 ${imported.length} 篇笔记`);
       } catch {
         showToast("导入失败：文件不是有效的笔记备份");
       } finally {
@@ -695,14 +906,14 @@
 
   function clearAllData() {
     settingsDialog.close();
-    openConfirm("这会清除当前浏览器中的全部笔记和删除记录。建议先导出备份。", () => {
+    openConfirm("这会清除当前浏览器中的个人修改和删除记录，并恢复为项目内置的课程笔记。建议先导出备份。", () => {
       state = cloneDefaultState();
       saveState();
       applyTheme(state.settings.theme);
       renderAll();
       closeConfirm();
-      showToast("本地笔记数据已清除");
-    }, "清除全部数据");
+      showToast("已恢复为课程默认笔记");
+    }, "恢复默认内容");
   }
 
   function simpleMarkdown(markdown) {
